@@ -1,9 +1,13 @@
 # Changelog
 
-Version: 1.1
+Version: 1.2
 Status: CURRENT
 
 All notable changes to Anchor are recorded here, newest first. Versions follow the document stamps inside the tree: when a document changes, its Version line moves, and the change is noted here.
+
+## 1.1.1, 2026-12-11
+
+- Added `LICENSE` (MIT).
 
 ## 1.1.0, 2026-12-11
 

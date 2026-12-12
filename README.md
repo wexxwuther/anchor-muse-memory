@@ -1,6 +1,6 @@
 # Anchor
 
-Version: 1.1
+Version: 1.2
 Status: CURRENT
 
 **Memory system for Muse agents.** Anchor gives a Muse agent a persistent, long-term memory that stays accurate over weeks of work: one entry point, capped startup context, protected rules that cannot silently drop, a receipt gate that demands proof before anything counts as done, and checks that fail loud instead of drifting quiet.
@@ -46,3 +46,7 @@ Every check script prints its own LIMITATIONS line, and those lines are part of 
 ## Changelog
 
 See `CHANGELOG.md` for what changed in each release.
+
+## License
+
+MIT. See `LICENSE`.

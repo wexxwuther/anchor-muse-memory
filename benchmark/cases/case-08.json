@@ -1,0 +1,7 @@
+{
+  "id": "case-08",
+  "category": "entry point",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "unreferenced_doc"
+}

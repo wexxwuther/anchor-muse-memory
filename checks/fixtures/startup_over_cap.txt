@@ -1,0 +1,14 @@
+# Startup list
+- Entry document: 00-START-HERE.md
+- [KEEP] Never delete a memory file without the owner saying so.
+- [KEEP] Always verify a fix by reading the file back.
+- Fact one about the schedule.
+- Fact two about the crew.
+- Fact three about the truck.
+- Fact four about the yard.
+- Fact five about the office.
+- Fact six about the route.
+- Fact seven about the tools.
+- Fact eight about the weather.
+- Fact nine about the budget.
+- Fact ten about the deadline.

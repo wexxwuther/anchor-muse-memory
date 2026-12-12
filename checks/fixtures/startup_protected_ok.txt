@@ -1,0 +1,6 @@
+# Startup list
+- Entry document: 00-START-HERE.md
+- The owner works weekdays.
+- Never delete a memory file without the owner saying so.
+- Always verify a fix by reading the file back.
+- Keep the audit log append-only.

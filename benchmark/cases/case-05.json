@@ -1,0 +1,7 @@
+{
+  "id": "case-05",
+  "category": "keep marker",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "startup_missing_keep"
+}

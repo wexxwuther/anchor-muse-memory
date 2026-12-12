@@ -1,0 +1,7 @@
+{
+  "id": "case-09",
+  "category": "version stamps",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "unstamped_doc"
+}

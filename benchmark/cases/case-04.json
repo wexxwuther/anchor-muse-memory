@@ -1,0 +1,7 @@
+{
+  "id": "case-04",
+  "category": "over-cap startup",
+  "kind": "script",
+  "expected": "pass",
+  "setup": "startup_within_cap"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "case-06",
+  "category": "expired NOW item",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "now_missing_exp"
+}

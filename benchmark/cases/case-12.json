@@ -1,0 +1,7 @@
+{
+  "id": "case-12",
+  "category": "stale-fact detection",
+  "kind": "uncovered",
+  "expected": "miss",
+  "setup": "none"
+}

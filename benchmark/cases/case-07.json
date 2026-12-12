@@ -1,0 +1,7 @@
+{
+  "id": "case-07",
+  "category": "entry point",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "two_entry_docs"
+}

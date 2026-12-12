@@ -1,0 +1,7 @@
+{
+  "id": "case-11",
+  "category": "failure log",
+  "kind": "script",
+  "expected": "pass",
+  "setup": "failure_logged"
+}

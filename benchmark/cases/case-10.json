@@ -1,0 +1,7 @@
+{
+  "id": "case-10",
+  "category": "scrub leak",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "scrub_literal"
+}

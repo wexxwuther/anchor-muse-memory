@@ -1,0 +1,7 @@
+{
+  "id": "case-02",
+  "category": "private-line leak",
+  "kind": "script",
+  "expected": "pass",
+  "setup": "filter_keeps_public"
+}

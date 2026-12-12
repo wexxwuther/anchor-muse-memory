@@ -1,0 +1,7 @@
+{
+  "id": "case-14",
+  "category": "missing receipt",
+  "kind": "uncovered",
+  "expected": "miss",
+  "setup": "none"
+}

@@ -1,0 +1,48 @@
+# Anchor
+
+Version: 1.1
+Status: CURRENT
+
+**Memory system for Muse agents.** Anchor gives a Muse agent a persistent, long-term memory that stays accurate over weeks of work: one entry point, capped startup context, protected rules that cannot silently drop, a receipt gate that demands proof before anything counts as done, and checks that fail loud instead of drifting quiet.
+
+If you are installing Anchor, do not start here. Start at `00-START-HERE.md`, the sole entry point, and follow `02-INSTALL.md`. This README is the front page for people finding the project; the system itself begins in the entry doc.
+
+## Why it exists
+
+Agent memory fails in predictable ways. Notes pile up until startup context bloats and the important rules fall out. A fact gets corrected in one place and stays wrong in three others. An agent reports work as done that never landed. A document goes stale and keeps getting quoted as current. Anchor is a set of small, mechanical defenses against each of those failures, built and tested as working code, not advice:
+
+- **Single entry point.** One start-here document names every current document. Anything not named there is not part of the system, so an agent never boots from a stray note or an old copy.
+- **Startup cap with keep markers.** What loads at startup is capped. Lines marked as protected (rules, standing decisions) must survive every rewrite; the checker fails loud when one drops, including under subheadings.
+- **Receipt gate.** A claim counts only with proof attached: a readback, a hash, a listing. "Done" without a receipt is treated as not done.
+- **Failure log.** Failures are written down the day they happen, in the open, where the next session can learn from them.
+- **Gotchas and learning loop.** Every trap that bites once gets recorded with its fix, and each pass re-checks against the record before running again.
+- **Release scrub.** Before anything is published, a scrub check scans for private values (names, addresses, ID-shaped tokens, long digit runs) and fails the release on any hit. The private list itself never ships.
+- **One status command.** `checks/anchor_status.py` runs every check and prints one pass or fail line per check, so the state of the whole tree is one command away.
+
+## Quick start
+
+1. Read `00-START-HERE.md`.
+2. Follow `02-INSTALL.md` to install the system into your agent's workspace.
+3. Run `python3 checks/anchor_status.py <your-tree> --denylist <your-config>` and confirm every line passes.
+4. File your first check-in using `05-FIRST-CHECK-IN-TEMPLATE.md`, locally, in your own workspace.
+
+## What's inside
+
+- `00-START-HERE.md` through `09-FAILURE-LOG.md`: the system documents, read in order from the entry doc.
+- `RETIRED-INDEX.md`: files that no longer govern, kept so old references resolve to a clear "retired" instead of a silent 404.
+- `checks/`: the check scripts (entry point, version stamps, startup cap and keep markers, private tag filter, failure log, release scrub, self-test, and the one-command status).
+- `benchmark/`: a frozen set of 14 test cases and the real scores the checks earn against them.
+- `sample_data/`: a small sample tree so the self-test can prove the shape before real work starts.
+- `CHANGELOG.md`: release history.
+
+## Benchmark, stated honestly
+
+The frozen benchmark holds 14 cases. The checks currently score **11 of 14**. The three misses are named in `benchmark/RESULTS.md`: stale-fact detection, contradiction detection, and a missing-receipt case. The score is published because a memory system that hides its own failures is the exact problem Anchor exists to solve.
+
+## Limitations
+
+Every check script prints its own LIMITATIONS line, and those lines are part of the output on purpose. Anchor verifies shape, stamps, references, caps, and known private-value patterns. It cannot judge whether a well-formed document is true. That judgment stays with the agent and its human.
+
+## Changelog
+
+See `CHANGELOG.md` for what changed in each release.

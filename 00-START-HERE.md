@@ -1,6 +1,6 @@
 # Start Here
 
-Version: 1.0
+Version: 1.1
 Status: CURRENT
 
 This is the sole entry point for the memory system. Read this file first. Every current document in this tree is named below, and each one is reached from here.
@@ -17,6 +17,8 @@ This is the sole entry point for the memory system. Read this file first. Every 
 8. `08-STARTUP-CAP-AND-KEEP.md` defines the startup cap and keep markers.
 9. `09-FAILURE-LOG.md` defines the failure log rule.
 10. `RETIRED-INDEX.md` names files that no longer govern.
+11. `README.md` is the repository front page. It points here and is not an entry point.
+12. `CHANGELOG.md` records what changed in each release.
 
 ## Start rule
 

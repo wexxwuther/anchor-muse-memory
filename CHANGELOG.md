@@ -1,9 +1,14 @@
 # Changelog
 
-Version: 1.2
+Version: 1.1.2
 Status: CURRENT
 
 All notable changes to Anchor are recorded here, newest first. Versions follow the document stamps inside the tree: when a document changes, its Version line moves, and the change is noted here.
+
+## 1.1.2, 2026-12-11
+
+- README corrections: the status command section now names the four checks it runs and points to the startup cap check; the quick start adds filling in the private denylist and running the startup cap check; the untested "over weeks" claim is removed and named as a limitation; version stamps corrected.
+- No check behavior changed in this release.
 
 ## 1.1.1, 2026-12-11
 

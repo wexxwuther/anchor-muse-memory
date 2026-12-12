@@ -1,9 +1,9 @@
 # Anchor
 
-Version: 1.2
+Version: 1.1.2
 Status: CURRENT
 
-**Memory system for Muse agents.** Anchor gives a Muse agent a persistent, long-term memory that stays accurate over weeks of work: one entry point, capped startup context, protected rules that cannot silently drop, a receipt gate that demands proof before anything counts as done, and checks that fail loud instead of drifting quiet.
+**Memory system for Muse agents.** Anchor gives a Muse agent a persistent, long-term memory built to stay accurate as work piles up: one entry point, capped startup context, protected rules that cannot silently drop, a receipt gate that demands proof before anything counts as done, and checks that fail loud instead of drifting quiet.
 
 If you are installing Anchor, do not start here. Start at `00-START-HERE.md`, the sole entry point, and follow `02-INSTALL.md`. This README is the front page for people finding the project; the system itself begins in the entry doc.
 
@@ -17,14 +17,16 @@ Agent memory fails in predictable ways. Notes pile up until startup context bloa
 - **Failure log.** Failures are written down the day they happen, in the open, where the next session can learn from them.
 - **Gotchas and learning loop.** Every trap that bites once gets recorded with its fix, and each pass re-checks against the record before running again.
 - **Release scrub.** Before anything is published, a scrub check scans for private values (names, addresses, ID-shaped tokens, long digit runs) and fails the release on any hit. The private list itself never ships.
-- **One status command.** `checks/anchor_status.py` runs every check and prints one pass or fail line per check, so the state of the whole tree is one command away.
+- **One status command.** `checks/anchor_status.py` runs the entry point, version stamp, self-test and release scrub checks and prints one pass or fail line for each. It does not run the startup cap check against your own memory files; run `checks/check_startup_cap.py` for that (see Quick start).
 
 ## Quick start
 
 1. Read `00-START-HERE.md`.
 2. Follow `02-INSTALL.md` to install the system into your agent's workspace.
-3. Run `python3 checks/anchor_status.py <your-tree> --denylist <your-config>` and confirm every line passes.
-4. File your first check-in using `05-FIRST-CHECK-IN-TEMPLATE.md`, locally, in your own workspace.
+3. Copy `checks/scrub_denylist.example.json` to a private config file outside the tree and replace every EXAMPLE value with your own private values (names, emails, IDs). The scrub check fails on purpose while any EXAMPLE placeholder remains. Never commit the filled file.
+4. Run `python3 checks/anchor_status.py <your-tree> --denylist <your-config>` and confirm every line passes.
+5. Run `python3 checks/check_startup_cap.py <your-startup-list> --source <your-memory-file>` against your own memory files and confirm it passes.
+6. File your first check-in using `05-FIRST-CHECK-IN-TEMPLATE.md`, locally, in your own workspace.
 
 ## What's inside
 
@@ -37,11 +39,11 @@ Agent memory fails in predictable ways. Notes pile up until startup context bloa
 
 ## Benchmark, stated honestly
 
-The frozen benchmark holds 14 cases. The checks currently score **11 of 14**. The three misses are named in `benchmark/RESULTS.md`: stale-fact detection, contradiction detection, and a missing-receipt case. The score is published because a memory system that hides its own failures is the exact problem Anchor exists to solve.
+The frozen benchmark holds 14 cases. The checks currently score **11 of 14** (`python3 benchmark/run_benchmark.py <your-tree>`). The three misses are named in `benchmark/RESULTS.md`: stale-fact detection, contradiction detection, and a missing-receipt case. The score is published because a memory system that hides its own failures is the exact problem Anchor exists to solve.
 
 ## Limitations
 
-Every check script prints its own LIMITATIONS line, and those lines are part of the output on purpose. Anchor verifies shape, stamps, references, caps, and known private-value patterns. It cannot judge whether a well-formed document is true. That judgment stays with the agent and its human.
+Every check script prints its own LIMITATIONS line, and those lines are part of the output on purpose. Anchor verifies shape, stamps, references, caps, and known private-value patterns. It cannot judge whether a well-formed document is true; that judgment stays with the agent and its human. It has not yet been tested over weeks of real use.
 
 ## Changelog
 

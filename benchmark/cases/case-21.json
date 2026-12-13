@@ -1,0 +1,7 @@
+{
+  "id": "case-21",
+  "category": "missed scheduled job",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "runs_missed"
+}

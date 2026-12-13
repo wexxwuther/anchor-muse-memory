@@ -1,0 +1,7 @@
+{
+  "id": "case-15",
+  "category": "stale-fact detection",
+  "kind": "script",
+  "expected": "pass",
+  "setup": "dated_number_fresh"
+}

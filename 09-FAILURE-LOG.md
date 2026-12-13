@@ -1,6 +1,6 @@
 # Failure Log
 
-Version: 1.0
+Version: 1.1
 Status: CURRENT
 
 ## The rule
@@ -11,6 +11,10 @@ failure log with a timestamp and a short note of what failed.
 Nothing is silently skipped. A lookup that times out is logged as
 timed out; it is never treated as an empty result.
 
+Fail loudly in the same turn. Silence is an acceptable outcome only
+for a clean pass, never for a failure, an empty result, or an
+outcome nobody could check.
+
 ## The tool
 
 `checks/log_failure.py` appends one entry and exits with code 1,
@@ -20,6 +24,31 @@ had worked:
 ```
 python3 checks/log_failure.py --log failures.txt --message "lookup timed out"
 ```
+
+## Closing a failure
+
+Record a failure the day it happens, with the change that will stop
+it from happening again. A failure closes only when that change is
+in place and a fresh run proves it held. Name the proof when you
+close it. A failure that was never written down was never learned
+from.
+
+## Watch the watchers
+
+Every scheduled job writes one line to a run history file when it
+finishes, OK or FAIL:
+
+```
+python3 checks/log_run.py --log runs.log --job nightly-reconcile --status OK
+```
+
+A jobs file names each job that must keep running and how many
+hours its last good run may age. `checks/check_runs.py` fails, by
+job name, on a job that never ran, a job whose newest run failed,
+and a job whose last good run is too old. Schedule it from a
+different scheduler than the jobs it watches, so one stopped
+scheduler cannot hide itself. A missing report is not evidence that
+a job ran; the run history is.
 
 ## The anti-pattern
 

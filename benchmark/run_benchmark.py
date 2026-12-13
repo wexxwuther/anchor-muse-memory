@@ -65,6 +65,42 @@ def build_setup(name, tree, tmp):
         log = tmp / "failures.txt"
         rc, _ = run([py, str(checks / "log_failure.py"), "--log", str(log), "--message", "bench lookup timed out"])
         return rc == 1 and log.is_file() and "bench lookup timed out" in log.read_text()
+    D = "2026-12-13"
+    if name == "stale_dated_number":
+        rc, _ = run([py, str(checks / "check_provenance.py"), str(fx / "provenance_stale.md"), "--max-age-days", "30", "--today", D])
+        return rc == 1
+    if name == "dated_number_fresh":
+        rc, _ = run([py, str(checks / "check_provenance.py"), str(fx / "provenance_ok.md"), "--max-age-days", "30", "--today", D])
+        return rc == 0
+    if name == "keyed_fact_conflict":
+        rc, _ = run([py, str(checks / "check_one_home.py"), str(fx / "one_home_conflict.md")])
+        return rc == 1
+    if name == "superseded_fact_ok":
+        rc, _ = run([py, str(checks / "check_one_home.py"), str(fx / "one_home_ok.md")])
+        return rc == 0
+    if name == "duplicate_rule":
+        rc, _ = run([py, str(checks / "check_one_home.py"), str(fx / "one_home_dup.md")])
+        return rc == 1
+    if name == "done_without_receipt":
+        rc, _ = run([py, str(checks / "check_receipts.py"), str(fx / "receipts_missing.md")])
+        return rc == 1
+    if name == "receipt_complete":
+        rc, _ = run([py, str(checks / "check_receipts.py"), str(fx / "receipts_ok.md")])
+        return rc == 0
+    if name == "now_past_expiry":
+        rc, _ = run([py, str(checks / "check_now.py"), str(fx / "now_expired.md"), "--today", D])
+        return rc == 1
+    if name == "now_closed_no_outcome":
+        rc, _ = run([py, str(checks / "check_now.py"), str(fx / "now_closed_no_outcome.md"), "--today", D])
+        return rc == 1
+    if name == "scrub_word_boundary":
+        d = tmp / "t"; d.mkdir()
+        (d / "note.txt").write_text("Bench Personnel schedules are posted weekly.\n")
+        rc, _ = run([py, str(checks / "scrub_check.py"), str(d), "--denylist", str(tree / "benchmark" / "bench_denylist.json")])
+        return rc == 0
+    if name == "runs_missed":
+        rc, _ = run([py, str(checks / "check_runs.py"), "--history", str(fx / "runs_history_missed.log"), "--jobs", str(fx / "runs_jobs.txt"), "--now", D + "T12:00:00Z"])
+        return rc == 1
     return None
 
 def main():

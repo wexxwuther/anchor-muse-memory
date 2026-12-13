@@ -1,0 +1,7 @@
+{
+  "id": "case-22",
+  "category": "copied rule",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "duplicate_rule"
+}

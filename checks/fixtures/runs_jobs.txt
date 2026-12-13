@@ -1,0 +1,3 @@
+# job-name  max-hours
+nightly-reconcile 25
+weekly-audit 170

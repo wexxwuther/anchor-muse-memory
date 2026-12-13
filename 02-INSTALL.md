@@ -1,6 +1,6 @@
 # Install
 
-Version: 1.0
+Version: 1.1
 Status: CURRENT
 
 This is the one install guide for the current tree. Older install guides do not govern; the retired index names them.
@@ -17,7 +17,13 @@ This is the one install guide for the current tree. Older install guides do not 
 
 6. Read the printed verdict. If the verdict is not a pass, stop and fix the setup before any real work.
 7. File the first check-in with `05-FIRST-CHECK-IN-TEMPLATE.md`. It stays local.
-8. Run the entry, stamp, and scrub checks named in `06-FINDINGS-AND-REBUILDS.md` before the tree is shared.
+8. Schedule the daily memory checks on your own memory folder:
+
+   `python3 checks/anchor_status.py . --denylist <your private config> --memory <your memory folder>`
+
+9. Make every scheduled job end with `checks/log_run.py`, list the jobs in a jobs file, and schedule `checks/check_runs.py` from a different scheduler, as `09-FAILURE-LOG.md` describes.
+10. Set up an off-machine copy and a restore drill as `10-BACKUP-AND-RESTORE.md` describes.
+11. Run the entry, stamp, and scrub checks named in `06-FINDINGS-AND-REBUILDS.md` before the tree is shared.
 
 ## Install rule
 

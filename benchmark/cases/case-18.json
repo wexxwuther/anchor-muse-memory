@@ -1,0 +1,7 @@
+{
+  "id": "case-18",
+  "category": "past NOW expiry date",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "now_past_expiry"
+}

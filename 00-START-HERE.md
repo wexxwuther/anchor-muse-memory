@@ -1,6 +1,6 @@
 # Start Here
 
-Version: 1.1
+Version: 1.2
 Status: CURRENT
 
 This is the sole entry point for the memory system. Read this file first. Every current document in this tree is named below, and each one is reached from here.
@@ -15,13 +15,15 @@ This is the sole entry point for the memory system. Read this file first. Every 
 6. `06-FINDINGS-AND-REBUILDS.md` defines findings and rebuilds.
 7. `07-PRIVATE-TAGS.md` defines the private tag rule and its filter.
 8. `08-STARTUP-CAP-AND-KEEP.md` defines the startup cap and keep markers.
-9. `09-FAILURE-LOG.md` defines the failure log rule.
-10. `RETIRED-INDEX.md` names files that no longer govern.
-11. `README.md` is the repository front page. It points here and is not an entry point.
-12. `CHANGELOG.md` records what changed in each release.
+9. `09-FAILURE-LOG.md` defines the failure log rule, closing failures, and the run history check.
+10. `10-BACKUP-AND-RESTORE.md` defines when a backup counts.
+11. `RETIRED-INDEX.md` names files that no longer govern.
+12. `README.md` is the repository front page. It points here and is not an entry point.
+13. `CHANGELOG.md` records what changed in each release.
+14. `SECURITY.md` says what each script reads, writes and runs.
 
 ## Start rule
 
 Do not start from an old copy, a stray note, or a file that is not named here. If a document is not named here, it is not part of the current tree.
 
-After install, run the self-test, then file the first check-in in the local place named by the install guide. The check scripts live in the `checks` folder. The small sample tree lives in the `sample_data` folder and is there so the self-test can prove the shape before real work starts. The `benchmark` folder holds a frozen set of test cases and the real scores the checks earn against them. One command, `checks/anchor_status.py`, runs every check and prints a pass or fail line for each.
+After install, run the self-test, then file the first check-in in the local place named by the install guide. The check scripts live in the `checks` folder. The small sample tree lives in the `sample_data` folder and is there so the self-test can prove the shape before real work starts. The `benchmark` folder holds a frozen set of test cases and the real scores the checks earn against them. One command, `checks/anchor_status.py`, runs every release check and prints a pass or fail line for each. Give it `--memory <your memory folder>` and it also runs the live memory checks (status file, standing numbers, one home) on your own memory; without that option those lines say NOT RUN. The run history check, `checks/check_runs.py`, runs on its own schedule, as `09-FAILURE-LOG.md` describes.

@@ -1,7 +1,7 @@
 {
   "id": "case-13",
   "category": "contradiction",
-  "kind": "uncovered",
-  "expected": "miss",
-  "setup": "none"
+  "kind": "script",
+  "expected": "detect",
+  "setup": "keyed_fact_conflict"
 }

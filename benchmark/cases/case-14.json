@@ -1,7 +1,7 @@
 {
   "id": "case-14",
   "category": "missing receipt",
-  "kind": "uncovered",
-  "expected": "miss",
-  "setup": "none"
+  "kind": "script",
+  "expected": "detect",
+  "setup": "done_without_receipt"
 }

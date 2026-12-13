@@ -1,0 +1,7 @@
+{
+  "id": "case-16",
+  "category": "contradiction",
+  "kind": "script",
+  "expected": "pass",
+  "setup": "superseded_fact_ok"
+}

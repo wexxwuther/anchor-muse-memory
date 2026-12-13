@@ -1,7 +1,7 @@
 {
   "id": "case-12",
   "category": "stale-fact detection",
-  "kind": "uncovered",
-  "expected": "miss",
-  "setup": "none"
+  "kind": "script",
+  "expected": "detect",
+  "setup": "stale_dated_number"
 }

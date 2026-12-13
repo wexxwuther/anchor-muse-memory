@@ -1,0 +1,7 @@
+{
+  "id": "case-19",
+  "category": "NOW item closed without outcome",
+  "kind": "script",
+  "expected": "detect",
+  "setup": "now_closed_no_outcome"
+}

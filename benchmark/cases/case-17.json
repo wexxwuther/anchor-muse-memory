@@ -1,0 +1,7 @@
+{
+  "id": "case-17",
+  "category": "missing receipt",
+  "kind": "script",
+  "expected": "pass",
+  "setup": "receipt_complete"
+}

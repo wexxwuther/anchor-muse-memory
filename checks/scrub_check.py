@@ -5,6 +5,12 @@ private config the release owner keeps outside the shipped tree.
 
 Usage: scrub_check.py <tree_dir> --denylist <config.json>
 Config shape: {"drive_ids": [...], "emails": [...], "names": [...]}
+Entries under "names" match as whole words in any case; every other group
+matches as a plain substring.
+Run it on an exported copy of the tree (for example git archive), not on a
+checkout: on a checkout it also reads git's own bookkeeping files and reports
+noise from them, while compressed history is not read at all. Old commits and
+commit author names are not scanned; review them by hand before a push.
 If no config is given, or the config still holds example placeholders, the
 check FAILS LOUD: an unconfigured scrub is not a pass.
 Also always on: generic patterns for ID-shaped tokens (25+ chars) and long
@@ -31,7 +37,18 @@ def main():
     if "--denylist" in sys.argv:
         cfg_path = sys.argv[sys.argv.index("--denylist") + 1]
     cfg = load_denylist(cfg_path)
-    literals = [(v, "denylist:" + k) for k, group in cfg.items() for v in group]
+    # Names match as whole words, any case: a short name must not fire inside
+    # an ordinary word (a false alarm teaches people to ignore the check), and
+    # a lower-case copy of a name is still a leak. IDs, emails and any other
+    # group match as plain substrings, exactly as written.
+    literals = []
+    for k, group in cfg.items():
+        for v in group:
+            if k == "names":
+                rx = re.compile(r"(?<![A-Za-z0-9])" + re.escape(v) + r"(?![A-Za-z0-9])", re.IGNORECASE)
+            else:
+                rx = re.compile(re.escape(v))
+            literals.append((rx, v, "denylist:" + k))
     patterns = [(re.compile(r"[A-Za-z0-9_-]{25,}"), "id-shaped token"),
                 (re.compile(r"\d{8,}"), "long digit run")]
     hits, scanned = [], 0
@@ -49,8 +66,8 @@ def main():
                 continue
             scanned += 1
             rel = os.path.relpath(p, tree)
-            for lit, kind in literals:
-                if lit in text:
+            for rx, lit, kind in literals:
+                if rx.search(text):
                     hits.append((rel, kind, lit[:6] + "..."))
             for pat, kind in patterns:
                 for m in pat.finditer(text):
@@ -62,10 +79,10 @@ def main():
         print(f"FAIL: {len(hits)} hits")
         for h in hits:
             print("  HIT", h[0], h[1], h[2])
-        print("LIMITATIONS: cannot catch a private value whose shape it has never seen and that is not in the denylist; the pattern rules catch only ID-shaped tokens and long digit runs.")
+        print("LIMITATIONS: cannot catch a private value whose shape it has never seen and that is not in the denylist; the pattern rules catch only ID-shaped tokens and long digit runs; git history and commit author names are not scanned.")
         sys.exit(1)
     print("PASS: zero hits")
-    print("LIMITATIONS: cannot catch a private value whose shape it has never seen and that is not in the denylist; the pattern rules catch only ID-shaped tokens and long digit runs.")
+    print("LIMITATIONS: cannot catch a private value whose shape it has never seen and that is not in the denylist; the pattern rules catch only ID-shaped tokens and long digit runs; git history and commit author names are not scanned.")
     sys.exit(0)
 
 if __name__ == "__main__":

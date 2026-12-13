@@ -1,0 +1,7 @@
+{
+  "id": "case-20",
+  "category": "scrub false alarm",
+  "kind": "script",
+  "expected": "pass",
+  "setup": "scrub_word_boundary"
+}

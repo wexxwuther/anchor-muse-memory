@@ -1,9 +1,26 @@
 # Changelog
 
-Version: 1.1.2
+Version: 1.2.0
 Status: CURRENT
 
 All notable changes to Anchor are recorded here, newest first. Versions follow the document stamps inside the tree: when a document changes, its Version line moves, and the change is noted here.
+
+## 1.2.0, 2026-12-13
+
+Lessons from a real deployment's memory rebuild, folded in as generic rules and checks. Nothing from that deployment's own work is included.
+
+- New checks, each drilled in both directions by the self-test (a clean case passes, a broken case fails, a missing input fails loudly):
+  - `checks/check_now.py`: fails on a status item with no expiry, an open item past its expiry date, or a closed item with no `outcome=` pointer.
+  - `checks/check_provenance.py`: fails on a stored count or amount with no date, build mark, or SUPERSEDED tombstone on its line; with `--max-age-days` also fails on stale dated numbers.
+  - `checks/check_receipts.py`: the receipt gate as a script. Fails on a DONE claim with no complete matching receipt; can open and hash the output files and require an `id=` for the record checked.
+  - `checks/check_one_home.py`: fails on a rule copied word for word and on a keyed fact (`fact:<key>=<value>`) with two live values.
+  - `checks/check_runs.py` and `checks/log_run.py`: run history for scheduled jobs; names any job that never ran, failed last, or missed its window.
+- Fixed: `checks/scrub_check.py` matched denylisted names as raw substrings, so a short name raised a false alarm inside ordinary words and missed the same name in lower case. Names now match as whole words in any case. IDs and emails still match as plain substrings.
+- `checks/anchor_status.py` takes `--memory <folder>` to run the live memory checks; without it those lines print NOT RUN and the verdict says so.
+- `checks/self_test.py` runs 33 drills, up from 7.
+- New `SECURITY.md` 1.0: what each script reads, writes and runs, and what nothing in the tree does (no install hooks, no network, no deletes). `00-START-HERE.md` names it.
+- Documents: `01-MEMORY-SYSTEM.md` 1.1 (one home, standing numbers, closing status items on outcomes, what counts as current, durable state in files, load the gate first); `02-INSTALL.md` 1.1 (schedule the memory checks, run history, backups); `03-RECEIPT-GATE.md` 1.1 (check the right record, the script); `04-GOTCHAS-AND-LEARNING-LOOP.md` 1.1 (owners, drills in both directions, checks that cannot pass, rescoping dead rules); `06-FINDINGS-AND-REBUILDS.md` 1.1 (do not move files read by path, scrub an exported copy, review history by hand); `09-FAILURE-LOG.md` 1.1 (fail loudly, closing failures on proof, watch the watchers); new `10-BACKUP-AND-RESTORE.md` 1.0; `00-START-HERE.md` 1.2 names it.
+- Benchmark: `benchmark/RESULTS.md` 1.1. Cases 12 to 14 are now scripted and cases 15 to 22 are new; the old 11 of 14 stays on record. The 1.2.0 checks score 22 of 22 and the 1.1.2 checks score 11 of 22 on the new set. Case 06's label is corrected in the results file.
 
 ## 1.1.2, 2026-12-11
 

@@ -1,5 +1,6 @@
 {
   "drive_ids": ["EXAMPLE-ID"],
   "emails": ["EXAMPLE-EMAIL"],
-  "names": ["EXAMPLE-NAME"]
+  "names": ["EXAMPLE-NAME"],
+  "names_ordinary_words": []
 }

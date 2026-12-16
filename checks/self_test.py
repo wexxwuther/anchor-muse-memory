@@ -8,6 +8,7 @@ self-test gives the same answer on any day.
 Usage: self_test.py [sample_dir]  (default: ../sample_data next to this script)"""
 import hashlib
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -105,6 +106,16 @@ def main():
         leak = t / "leak"; leak.mkdir(); (leak / "a.txt").write_text("Ask ann about it.\n")
         more.append(("scrub: name inside a word is not a hit", [c("scrub_check.py"), str(clean), "--denylist", str(cfg)], 0))
         more.append(("scrub: name in lower case is a hit", [c("scrub_check.py"), str(leak), "--denylist", str(cfg)], 1))
+        # Reviewed ordinary words (added in 1.3.0): a name that is also an
+        # ordinary word passes only in lower case, a capitalized copy is still
+        # a hit, and the reviewed list may hold only names.
+        cfg_ow = t / "deny_ow.json"; cfg_ow.write_text(json.dumps({"names": ["Ann", "Tree"], "names_ordinary_words": ["tree"]}))
+        cfg_stray = t / "deny_stray.json"; cfg_stray.write_text(json.dumps({"names": ["Ann"], "names_ordinary_words": ["tree"]}))
+        ow_lower = t / "ow_lower"; ow_lower.mkdir(); (ow_lower / "a.txt").write_text("A tree is a tree.\n")
+        ow_cap = t / "ow_cap"; ow_cap.mkdir(); (ow_cap / "a.txt").write_text("A tree is a tree. Ask Tree about it.\n")
+        more.append(("scrub: reviewed ordinary word in lower case passes", [c("scrub_check.py"), str(ow_lower), "--denylist", str(cfg_ow)], 0))
+        more.append(("scrub: reviewed ordinary word not in lower case is a hit", [c("scrub_check.py"), str(ow_cap), "--denylist", str(cfg_ow)], 1))
+        more.append(("scrub: reviewed word that is not a name fails", [c("scrub_check.py"), str(ow_lower), "--denylist", str(cfg_stray)], 1))
         runlog = t / "runs.log"
         more.append(("log_run: OK line written, exit 0", [c("log_run.py"), "--log", str(runlog), "--job", "drill-job", "--status", "OK"], 0))
         more.append(("log_run: FAIL line written, exit 1", [c("log_run.py"), "--log", str(runlog), "--job", "drill-job", "--status", "FAIL"], 1))
@@ -112,10 +123,56 @@ def main():
             got = subprocess.run([py] + argv, capture_output=True, text=True).returncode
             if got == want: drills_ok += 1
             else: fails.append(f"drill '{label}': exit {got}, expected {want}")
+        # A scrub hit line must never print the denylisted value itself.
+        r = subprocess.run([py, c("scrub_check.py"), str(leak), "--denylist", str(cfg)], capture_output=True, text=True)
+        printed = (r.stdout + r.stderr).replace(str(leak), "")
+        if r.returncode == 1 and not re.search(r"(?<![A-Za-z0-9])ann(?![A-Za-z0-9])", printed, re.IGNORECASE): drills_ok += 1
+        else: fails.append("drill 'scrub: a hit line never prints the name': the name was printed or the exit code was wrong")
+        extra_total = 1
+        # anchor_guard drills (added in 1.3.0). They run in order on one
+        # throwaway memory folder: snapshot a stamped topic file, let a
+        # "platform job" drop the date, check that a dry run writes nothing,
+        # that --apply puts the stamp back so the stamp check passes, and that
+        # a rewrite which changed the number is never given an old stamp.
+        g_mem = t / "guard_mem"; (g_mem / "topics").mkdir(parents=True)
+        topic = g_mem / "topics" / "sample.md"
+        topic.write_bytes((fx / "guard_topic_before.md").read_bytes())
+        g_cfg = {"memory_dir": str(g_mem), "checks_dir": str(here), "ref_salt": "a sample salt for the self test only",
+                 "snap_dir": str(t / "guard_snaps"), "log_dir": str(t / "guard_logs"),
+                 "topic_globs": ["topics/*.md"]}
+        g_json = t / "guard.json"; g_json.write_text(json.dumps(g_cfg))
+        bad_json = t / "guard_example_salt.json"; bad_json.write_text(json.dumps(dict(g_cfg, ref_salt="CHANGE-ME")))
+        guard = c("anchor_guard.py")
+        steps = [
+            ("guard: no config fails loudly", [guard, "snapshot"], 2),
+            ("guard: example salt is refused", [guard, "--config", str(bad_json), "snapshot"], 2),
+            ("guard: snapshot of a stamped topic file", [guard, "--config", str(g_json), "snapshot"], 0),
+        ]
+        guard_ok = 0
+        for label, argv, want in steps:
+            got = subprocess.run([py, "-I"] + argv, capture_output=True, text=True).returncode
+            if got == want: guard_ok += 1
+            else: fails.append(f"drill '{label}': exit {got}, expected {want}")
+        topic.write_bytes((fx / "guard_topic_dropped.md").read_bytes())
+        dropped = topic.read_bytes()
+        r = subprocess.run([py, "-I", guard, "--config", str(g_json), "carry"], capture_output=True, text=True)
+        if r.returncode == 1 and "CARRY=1" in r.stdout and topic.read_bytes() == dropped: guard_ok += 1
+        else: fails.append(f"drill 'guard: dry run finds the carry and writes nothing': exit {r.returncode}")
+        r = subprocess.run([py, "-I", guard, "--config", str(g_json), "carry", "--apply"], capture_output=True, text=True)
+        p = subprocess.run([py, "-I", c("check_provenance.py"), str(topic)], capture_output=True, text=True)
+        if r.returncode == 0 and p.returncode == 0 and b"[carried 2026-12-10]" in topic.read_bytes(): guard_ok += 1
+        else: fails.append(f"drill 'guard: --apply puts the stamp back': exit {r.returncode}, stamp check exit {p.returncode}")
+        topic.write_bytes((fx / "guard_topic_changed.md").read_bytes())
+        changed = topic.read_bytes()
+        r = subprocess.run([py, "-I", guard, "--config", str(g_json), "carry", "--apply"], capture_output=True, text=True)
+        if r.returncode == 1 and "NO MATCH=1" in r.stdout and topic.read_bytes() == changed: guard_ok += 1
+        else: fails.append(f"drill 'guard: a changed number gets no old stamp': exit {r.returncode}")
+        drills_ok += guard_ok
+        guard_total = len(steps) + 3
         logged = runlog.read_text().split() if runlog.is_file() else []
         if logged.count("drill-job") != 2:
             fails.append("log_run drill: expected two drill-job lines in the run log")
-    drills_total = len(drills) + len(more)
+    drills_total = len(drills) + len(more) + guard_total + extra_total
     print(f"sample tree: {base}")
     print(f"MEMORY.md chars: {mem_chars} (cap {CAP}, budget {'OK' if budget_ok else 'FAIL'})")
     print(f"NOW.md items: {now_items}; with exp:: {exp_items}")

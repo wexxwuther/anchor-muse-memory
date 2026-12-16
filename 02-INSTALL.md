@@ -1,6 +1,6 @@
 # Install
 
-Version: 1.1
+Version: 1.2
 Status: CURRENT
 
 This is the one install guide for the current tree. Older install guides do not govern; the retired index names them.
@@ -23,7 +23,8 @@ This is the one install guide for the current tree. Older install guides do not 
 
 9. Make every scheduled job end with `checks/log_run.py`, list the jobs in a jobs file, and schedule `checks/check_runs.py` from a different scheduler, as `09-FAILURE-LOG.md` describes.
 10. Set up an off-machine copy and a restore drill as `10-BACKUP-AND-RESTORE.md` describes.
-11. Run the entry, stamp, and scrub checks named in `06-FINDINGS-AND-REBUILDS.md` before the tree is shared.
+11. If your memory platform runs jobs that rewrite your topic files, set up the guard as `11-PLATFORM-JOBS-AND-STAMPS.md` describes: an hourly snapshot, and a carry just before the daily stamp check.
+12. Run the entry, stamp, and scrub checks named in `06-FINDINGS-AND-REBUILDS.md` before the tree is shared.
 
 ## Install rule
 

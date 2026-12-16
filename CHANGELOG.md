@@ -1,9 +1,22 @@
 # Changelog
 
-Version: 1.2.0
+Version: 1.3.0
 Status: CURRENT
 
 All notable changes to Anchor are recorded here, newest first. Versions follow the document stamps inside the tree: when a document changes, its Version line moves, and the change is noted here.
+
+## 1.3.0, 2026-12-16
+
+Lessons from a deployment whose memory platform runs its own jobs that rewrite topic files and drop write-time stamps. Nothing from that deployment's own work is included.
+
+- New `checks/anchor_guard.py`: keeps write-time stamps on topic files that platform jobs rewrite. `snapshot` (hourly) copies the topic files with a sha256 manifest and reports platform writes in counts; `carry` (daily, before the stamp check) puts a dropped stamp back only when an old stamped line matches on numbers, dates, words and names, writes only with `--apply`, through a hash compare-and-swap, and logs every carry; `explain` says why one flagged line carries or not, without printing text; `seed` imports a pre-rewrite copy. Optional `merge_different_stamps` keeps every stamp when two or three old lines each match. It never prints a memory line's text or a file path, and refuses the example salt, relative paths, and snapshot folders inside the memory folder.
+- New `checks/anchor_guard.example.json`.
+- `checks/self_test.py` adds 6 guard drills: the guard puts a dropped stamp back, a dry run writes nothing, a changed number is never given an old stamp, and a missing config or the example salt fails loudly.
+- New `11-PLATFORM-JOBS-AND-STAMPS.md` 1.0: two verdicts (the agent's own lines gate; lines a platform renders from stored records are listed every run, never excused), the guard, what to do with lines it cannot carry, keeping topic files small. `00-START-HERE.md` 1.3 names it; `02-INSTALL.md` 1.2 adds the guard as an install step.
+- `SECURITY.md` 1.1: the guard is the one script that can change files. It says exactly what the guard reads, writes, deletes and runs, and that it is Unix only.
+- `checks/scrub_check.py`: hit lines no longer print the first characters of a denylist value; a hit names its group and the entry's number in your private file. New optional `names_ordinary_words` group for last names you have reviewed as ordinary words: they pass only in all lower case, are counted as REVIEWED on every run, and a capitalized copy is still a hit. `checks/scrub_denylist.example.json` shows the empty group.
+- `checks/self_test.py` adds 4 scrub drills, so it runs 43 drills, up from 33: a reviewed word passes in lower case, fails when not all in lower case, a reviewed entry that is not a name fails, and a hit line never prints the name.
+- No other check changed behavior. The benchmark is unchanged at 22 of 22.
 
 ## 1.2.0, 2026-12-13
 

@@ -1,0 +1,13 @@
+{
+  "memory_dir": "/ABSOLUTE/PATH/TO/YOUR/MEMORY",
+  "checks_dir": "/ABSOLUTE/PATH/TO/THIS/TREE/checks",
+  "ref_salt": "CHANGE-ME",
+  "snap_dir": "/ABSOLUTE/PATH/OUTSIDE/MEMORY/anchor_guard/snapshots",
+  "log_dir": "/ABSOLUTE/PATH/OUTSIDE/MEMORY/anchor_guard/logs",
+  "topic_globs": ["topics/*.md"],
+  "keep_hours": 72,
+  "window_hours": 48,
+  "min_overlap": 0.6,
+  "merge_different_stamps": false,
+  "merge_overlap": 0.75
+}

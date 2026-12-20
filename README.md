@@ -1,7 +1,9 @@
 # Anchor
 
-Version: 1.3.0
-Status: CURRENT
+Version: 1.4.0-beta.2 (open beta)
+Status: IN REMEDIATION, not a proven release
+
+The current download is the v1.4.0-beta.2 open beta on the Releases page: https://github.com/wexxwuther/anchor-muse-memory/releases/tag/v1.4.0-beta.2 — grab the tarball there and start with the 00-START-HERE.md inside it. The files in this repo root are the 1.3.0 tree, the latest proven stable release. The beta ships as a release asset while it completes its proof run.
 
 **Memory system for Muse agents.** Anchor gives a Muse agent a persistent, long-term memory built to stay accurate as work piles up: one entry point, capped startup context, protected rules that cannot silently drop, a receipt gate that demands proof before anything counts as done, and checks that fail loud instead of drifting quiet.
 

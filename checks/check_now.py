@@ -11,8 +11,11 @@ NOW.md and fails on the three shapes of rot:
     is recorded>). An item closes on a recorded outcome, never because
     someone replied or said it was handled.
 
-An item is a line that starts with "- ". "- [ ]" is open, "- [x]" is closed,
-and any other "- " line counts as open.
+An item is a line that starts with a list marker: "- ", "* ", "+ " or a
+number ("1. ", "2) "). "[ ]" after the marker is open, "[x]" is closed, and
+any other item counts as open. An outcome that says nothing (outcome=n/a,
+none, tbd, unknown and the like) is no outcome. An empty NOW.md, or one with
+no items, passes: it says nothing is open.
 
 Usage: check_now.py <NOW.md> [--today YYYY-MM-DD]
 Exit codes: 0 pass, 1 rot found, 2 could not run (missing or unreadable file,
@@ -24,10 +27,13 @@ from pathlib import Path
 
 EXP_RX = re.compile(r"\bexp:(\S+)")
 OUTCOME_RX = re.compile(r"\boutcome=(\S{3,})")
+ITEM_RX = re.compile(r"^(?:[-*+]|\d+[.)])\s+")
+EMPTY_OUTCOMES = {"n/a", "na", "none", "tbd", "todo", "unknown", "null", "nil", "---", "...", "n.a."}
 LIMITS = ("LIMITATIONS: reads the markers only; it cannot tell whether an "
           "unexpired item is still true, or whether an outcome pointer leads "
-          "to a real record. Run it on your real NOW.md every day; the "
-          "self-test only drills it on fixtures.")
+          "to a real record, and a far-off expiry date keeps an item quiet until "
+          "then. Run it on your real NOW.md every day; the self-test only drills "
+          "it on fixtures.")
 
 
 def fail_to_run(msg):
@@ -61,8 +67,10 @@ def main():
     fails, items, open_n, closed_n = [], 0, 0, 0
     for i, line in enumerate(lines, 1):
         s = line.strip()
-        if not s.startswith("- "):
+        m0 = ITEM_RX.match(s)
+        if not m0:
             continue
+        s = "- " + s[m0.end():]
         items += 1
         closed = s.lower().startswith("- [x]")
         closed_n += closed
@@ -77,7 +85,8 @@ def main():
             fails.append(f"line {i}: exp date is not YYYY-MM-DD: {s[:80]}")
             continue
         if closed:
-            if not OUTCOME_RX.search(s):
+            om = OUTCOME_RX.search(s)
+            if not om or om.group(1).lower().rstrip(".,;") in EMPTY_OUTCOMES:
                 fails.append(f"line {i}: closed with no outcome=<pointer>: {s[:80]}")
         elif exp < today:
             fails.append(f"line {i}: EXPIRED {exp} (today {today}); review it against its owning source: {s[:80]}")

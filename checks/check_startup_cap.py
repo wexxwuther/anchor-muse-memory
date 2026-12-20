@@ -19,9 +19,17 @@ with a nonzero exit; it never reports PASS without a source.
 Keep lines are mandatory in the startup list and exempt from the cap;
 the cap applies to non-keep fact entries only. Usage:
   check_startup_cap.py <startup_list> --source <memory_file>
-      [--cap 10] [--keep-section NAME ...]
+      [--cap 10] [--keep-section NAME ...] [--entry NAME]
 Entries are lines starting with "- ". Keep lines are compared as
-text after the leading "- " is stripped from both sides."""
+text after the leading "- " is stripped from both sides.
+The entry document (default 00-START-HERE, or --entry NAME) must be named
+by an entry, as a whole word; a comment or heading that mentions it does
+not count. When the source holds no protected line at all, the run says so
+in a WARNING line (no owner rule is protected), and the exit code is not
+changed by it. A list or source that cannot be read exits 2 (could not
+run), never 1. Keep the startup list outside the memory folder the other
+checks scan (as a .txt file, say): inside it, the one-home check reads every
+keep rule twice."""
 import re
 import sys
 from pathlib import Path
@@ -56,26 +64,52 @@ def keep_lines(text, patterns):
                 keeps.append(stripped)
     return keeps
 
+LIMITS = ("LIMITATIONS: counts list entries and matches keep lines as text; cannot judge whether the chosen "
+          "facts are the right ones.")
+
+
+def could_not_run(msg):
+    print(f"COULD NOT RUN: {msg}")
+    print("RESULT: FAIL (not run is not a pass)")
+    print(LIMITS)
+    return 2
+
+
 def main():
     args = sys.argv[1:]
+    if not args or args[0].startswith("--"):
+        return could_not_run("give the startup list first")
     lst = Path(args[0])
     cap = CAP
     if "--cap" in args:
-        cap = int(args[args.index("--cap") + 1])
+        k = args.index("--cap")
+        if k + 1 >= len(args) or not args[k + 1].isdigit():
+            return could_not_run("--cap needs a whole number")
+        cap = int(args[k + 1])
     names = list(DEFAULT_KEEP_SECTIONS)
     for i, a in enumerate(args):
         if a == "--keep-section" and i + 1 < len(args):
             names.append(args[i + 1])
-    text = lst.read_text(errors="ignore")
+    entry = ENTRY
+    if "--entry" in args:
+        k = args.index("--entry")
+        if k + 1 >= len(args) or not args[k + 1].strip():
+            return could_not_run("--entry needs a document name")
+        entry = args[k + 1]
+    try:
+        text = lst.read_text(errors="ignore")
+    except OSError:
+        return could_not_run(f"the startup list {lst} is missing or unreadable")
     ents = entries(text)
     fails = []
-    if ENTRY not in text:
-        fails.append("entry document 00-START-HERE is not named in the list")
+    erx = re.compile(r"(?<![\w-])" + re.escape(entry) + r"(?![\w-])")
+    if not any(erx.search(e) for e in ents):
+        fails.append(f"entry document {entry} is not named by any entry in the list")
     if "--source" not in args or args.index("--source") + 1 >= len(args):
         print(f"startup list: {lst}")
         print("ERROR: keep check could not run: no readable memory file was supplied (missing --source <memory_file>). A run with no memory source never passes.")
         print("RESULT: FAIL")
-        print("LIMITATIONS: counts list entries and matches keep lines as text; cannot judge whether the chosen facts are the right ones.")
+        print(LIMITS)
         return 2
     src_path = Path(args[args.index("--source") + 1])
     try:
@@ -84,7 +118,7 @@ def main():
         print(f"startup list: {lst}")
         print(f"ERROR: keep check could not run: memory file {src_path} is missing or unreadable. A run with no memory source never passes.")
         print("RESULT: FAIL")
-        print("LIMITATIONS: counts list entries and matches keep lines as text; cannot judge whether the chosen facts are the right ones.")
+        print(LIMITS)
         return 2
     keeps = keep_lines(src, section_patterns(names))
     for k in keeps:
@@ -96,14 +130,17 @@ def main():
     print(f"startup list: {lst}")
     print(f"entries: {len(ents)} total, {len(fact_ents)} non-keep fact entries (cap {cap})")
     print(f"protected lines: {len(keeps)} (mandatory in the list, exempt from cap)")
+    if not keeps:
+        print("WARNING: 0 protected lines found in the source; no owner rule is protected. Put the owner's rules "
+              "under a heading that names KEEP or PROTECTED, or mark each with [KEEP].")
     if fails:
         print("FAILURES:")
         for f in fails: print(f"  - {f}")
         print("RESULT: FAIL")
-        print("LIMITATIONS: counts list entries and matches keep lines as text; cannot judge whether the chosen facts are the right ones.")
+        print(LIMITS)
         return 1
     print("RESULT: PASS")
-    print("LIMITATIONS: counts list entries and matches keep lines as text; cannot judge whether the chosen facts are the right ones.")
+    print(LIMITS)
     return 0
 
 if __name__ == "__main__":

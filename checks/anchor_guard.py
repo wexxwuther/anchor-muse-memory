@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
-"""anchor_guard v1.1, 2026-12-16: keep Anchor's write-time stamps on
+"""anchor_guard v1.2, 2026-12-20: keep Anchor's write-time stamps on
 topic files that platform jobs rewrite.
+
+What changed in v1.2 (plan amendment 9):
+  - A fifth carry rule: every word of four or more letters on the new line
+    must be on the old line. A rewrite that brings in a new word ("closed"
+    where the old line said "owes") is a new statement, and the old stamp
+    never saw it: the line is NO MATCH and keeps failing the stamp check
+    until someone reads its source and stamps it. Rule 3's overlap still
+    applies to the shorter words.
+  - carry prints "CARRIED, unreviewed: N" as its own line: every stamp it
+    carried (or would carry) is a stamp nobody re-read, so the count never
+    folds silently into a provenance PASS.
 
 What changed in v1.1:
   - explain REF prints, for one flagged topic line, every old candidate the
@@ -44,7 +55,9 @@ things, all on the topic files named in its config and nowhere else:
                   of three or more letters are on the old line;
                4. every capitalized word on the new line, other than the
                   first word of a sentence and month names that match an old
-                  date, is on the old line.
+                  date, is on the old line;
+               5. every word of four or more letters on the new line is on
+                  the old line (v1.2).
              The stamp carried is the old line's single build mark if it has
              one, else its newest valid YYYY-MM-DD date: exactly what made
              check_provenance pass the old line and what its age check
@@ -96,7 +109,7 @@ import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-VERSION = "anchor_guard v1.1 2026-12-16"
+VERSION = "anchor_guard v1.2 2026-12-20"
 DATE_RX = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
 BUILD_RX = re.compile(r"\bbuild[=:]\s*[A-Za-z0-9][\w.:-]{3,}")
 SUPERSEDED_RX = re.compile(r"\bSUPERSEDED\b")
@@ -301,6 +314,8 @@ def matches(new, old, min_overlap):
     nw = words(new)
     if not nw or len(nw & words(old)) / len(nw) < min_overlap:
         return False
+    if {w for w in nw if len(w) >= 4} - words(old):
+        return False  # rule 5 (v1.2): a new word of four or more letters is a new statement
     ow = {w.lower() for w in WORD_RX.findall(_clean(old))}
     old_months = {d.month for d in valid_dates(old)}
     for c in capitalized(new):
@@ -562,6 +577,8 @@ def cmd_carry(cfg, argv):
                   f"from snapshot {hits[0][0]})")
             plan.setdefault(rel, []).append((n, tok, hits[0][0], len(hits)))
     print("counts: " + ", ".join(f"{k}={v}" for k, v in counts.items()))
+    print(f"CARRIED, unreviewed: {counts['CARRY'] + counts['MERGED']} (a carried stamp was re-read by nobody; "
+          f"it says the old line was stamped, not that the new line is true)")
     skipped = 0
     if apply and plan:
         log = cfg["log_dir"] / "carry-log.jsonl"

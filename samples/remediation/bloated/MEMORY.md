@@ -1,0 +1,253 @@
+# MEMORY.md: everything, in no particular order
+
+This file grew by accretion. Facts live here, and also in the topic files,
+and sometimes in both with different values. Nothing has been pruned.
+
+- Rule card: check the bilge pump before every overnight stay aboard, no exceptions.
+- Marina berth for Kestrel: fact:boat.slip=B14 per the office email.
+- Noted in passing: the attic window wanted paint near the old well.
+- Noted in passing: the garden gate stood forgotten during the quiet spell.
+- Noted in passing: the library steps stood forgotten when the season turned.
+- Noted in passing: the attic window seemed crooked after the long weekend.
+- Noted in passing: the kiln shed caught the light before the guests arrived.
+- Noted in passing: the greenhouse frame stood forgotten when the season turned.
+- Noted in passing: the greenhouse frame leaned slightly beside the stacked crates.
+- Noted in passing: the library steps creaked in the wind at the end of the lane.
+- Noted in passing: the morning market looked weathered under the bare branches.
+- Noted in passing: the kiln shed showed its age under the bare branches.
+- Noted in passing: the orchard fence stood forgotten after the long weekend.
+- Noted in passing: the greenhouse frame wanted paint at the end of the lane.
+- Noted in passing: the attic window showed its age near the old well.
+- Noted in passing: the greenhouse frame caught the light beside the stacked crates.
+- Noted in passing: the orchard fence wanted paint after the long weekend.
+- Noted in passing: the kiln shed caught the light when the season turned.
+- Noted in passing: the workshop bench smelled of rain at the end of the lane.
+- Noted in passing: the studio shelf looked weathered during the quiet spell.
+- Noted in passing: the greenhouse frame waited quietly past the hedgerow.
+- Noted in passing: the cellar stairs looked weathered after the long weekend.
+- Noted in passing: the boathouse door smelled of rain before the guests arrived.
+- Noted in passing: the orchard fence seemed crooked at the end of the lane.
+- Noted in passing: the porch swing creaked in the wind under the bare branches.
+- Noted in passing: the morning market leaned slightly when the season turned.
+- Noted in passing: the ferry landing seemed crooked while the rain held off.
+- Noted in passing: the studio shelf looked weathered beside the stacked crates.
+- Noted in passing: the morning market smelled of rain beside the stacked crates.
+- Noted in passing: the studio shelf stood forgotten near the old well.
+- Noted in passing: the orchard fence gathered dust during the quiet spell.
+- Noted in passing: the kiln shed caught the light at the end of the lane.
+- Noted in passing: the kiln shed waited quietly during the quiet spell.
+- Noted in passing: the morning market waited quietly before the guests arrived.
+- Noted in passing: the studio shelf smelled of rain while the rain held off.
+- Noted in passing: the ferry landing smelled of rain when the season turned.
+- Noted in passing: the boathouse door looked weathered before the guests arrived.
+- Noted in passing: the library steps seemed crooked under the bare branches.
+- Noted in passing: the attic window showed its age at the end of the lane.
+- Noted in passing: the cellar stairs creaked in the wind near the old well.
+- Noted in passing: the attic window gathered dust past the hedgerow.
+- Noted in passing: the garden gate creaked in the wind under the bare branches.
+- Noted in passing: the attic window leaned slightly while the rain held off.
+- Noted in passing: the orchard fence needed attention under the bare branches.
+- Noted in passing: the ferry landing wanted paint under the bare branches.
+- Noted in passing: the orchard fence gathered dust when the season turned.
+- Noted in passing: the ferry landing gathered dust when the season turned.
+- Noted in passing: the harbor committee seemed crooked at the end of the lane.
+- Noted in passing: the boathouse door stood forgotten beside the stacked crates.
+- Noted in passing: the garden gate needed attention during the quiet spell.
+- Noted in passing: the orchard fence looked weathered while the rain held off.
+- Noted in passing: the ferry landing stood forgotten beside the stacked crates.
+- Noted in passing: the harbor committee smelled of rain when the season turned.
+- Noted in passing: the library steps looked weathered past the hedgerow.
+- Noted in passing: the ferry landing looked weathered beside the stacked crates.
+- Noted in passing: the lane mailbox seemed crooked after the long weekend.
+- Noted in passing: the lane mailbox seemed crooked past the hedgerow.
+- Noted in passing: the studio shelf stood forgotten before the guests arrived.
+- Noted in passing: the greenhouse frame looked weathered under the bare branches.
+- Noted in passing: the kiln shed leaned slightly before the guests arrived.
+- Noted in passing: the studio shelf leaned slightly before the guests arrived.
+- Noted in passing: the boathouse door wanted paint before the guests arrived.
+- Noted in passing: the boathouse door seemed crooked during the quiet spell.
+- Noted in passing: the greenhouse frame waited quietly at the end of the lane.
+- Noted in passing: the greenhouse frame needed attention after the long weekend.
+- Noted in passing: the cellar stairs waited quietly before the guests arrived.
+- Noted in passing: the orchard fence needed attention at the end of the lane.
+- Noted in passing: the harbor committee looked weathered under the bare branches.
+- Noted in passing: the ferry landing needed attention under the bare branches.
+- Noted in passing: the cellar stairs showed its age before the guests arrived.
+- Noted in passing: the library steps seemed crooked during the quiet spell.
+- Noted in passing: the harbor committee waited quietly past the hedgerow.
+- Noted in passing: the greenhouse frame leaned slightly under the bare branches.
+- Noted in passing: the workshop bench waited quietly past the hedgerow.
+- Noted in passing: the ferry landing looked weathered at the end of the lane.
+- Noted in passing: the morning market waited quietly under the bare branches.
+- Noted in passing: the workshop bench caught the light beside the stacked crates.
+- Noted in passing: the studio shelf wanted paint when the season turned.
+- Noted in passing: the attic window caught the light under the bare branches.
+- Noted in passing: the morning market gathered dust when the season turned.
+- Noted in passing: the workshop bench showed its age when the season turned.
+- Noted in passing: the harbor committee smelled of rain after the long weekend.
+- Noted in passing: the ferry landing creaked in the wind during the quiet spell.
+- Noted in passing: the cellar stairs needed attention while the rain held off.
+- Noted in passing: the attic window waited quietly under the bare branches.
+- Noted in passing: the morning market stood forgotten after the long weekend.
+- Noted in passing: the orchard fence caught the light under the bare branches.
+- Noted in passing: the studio shelf gathered dust before the guests arrived.
+- Noted in passing: the kiln shed creaked in the wind under the bare branches.
+- Noted in passing: the workshop bench needed attention beside the stacked crates.
+- Noted in passing: the boathouse door seemed crooked while the rain held off.
+- Noted in passing: the studio shelf seemed crooked beside the stacked crates.
+- Noted in passing: the lane mailbox gathered dust under the bare branches.
+- Noted in passing: the lane mailbox needed attention after the long weekend.
+- Noted in passing: the studio shelf smelled of rain after the long weekend.
+- Noted in passing: the greenhouse frame waited quietly when the season turned.
+- Noted in passing: the ferry landing leaned slightly near the old well.
+- Noted in passing: the garden gate showed its age beside the stacked crates.
+- Noted in passing: the studio shelf smelled of rain at the end of the lane.
+- Noted in passing: the ferry landing stood forgotten when the season turned.
+- Noted in passing: the attic window seemed crooked beside the stacked crates.
+- Noted in passing: the studio shelf wanted paint during the quiet spell.
+- Noted in passing: the lane mailbox looked weathered while the rain held off.
+- Noted in passing: the cellar stairs gathered dust under the bare branches.
+- Noted in passing: the library steps seemed crooked after the long weekend.
+- Noted in passing: the garden gate leaned slightly before the guests arrived.
+- Noted in passing: the harbor committee stood forgotten at the end of the lane.
+- Noted in passing: the cellar stairs looked weathered when the season turned.
+- Noted in passing: the ferry landing smelled of rain after the long weekend.
+- Noted in passing: the lane mailbox leaned slightly beside the stacked crates.
+- Noted in passing: the kiln shed showed its age near the old well.
+- Noted in passing: the kiln shed creaked in the wind at the end of the lane.
+- Noted in passing: the harbor committee smelled of rain near the old well.
+- Noted in passing: the boathouse door waited quietly near the old well.
+- Noted in passing: the boathouse door waited quietly under the bare branches.
+- Noted in passing: the ferry landing showed its age after the long weekend.
+- Noted in passing: the ferry landing smelled of rain past the hedgerow.
+- Noted in passing: the kiln shed gathered dust during the quiet spell.
+- Noted in passing: the orchard fence creaked in the wind beside the stacked crates.
+- Noted in passing: the boathouse door waited quietly during the quiet spell.
+- Noted in passing: the boathouse door caught the light when the season turned.
+- Noted in passing: the harbor committee creaked in the wind near the old well.
+- Noted in passing: the library steps caught the light near the old well.
+- Noted in passing: the library steps seemed crooked beside the stacked crates.
+- Noted in passing: the workshop bench leaned slightly after the long weekend.
+- Noted in passing: the ferry landing creaked in the wind past the hedgerow.
+- Noted in passing: the attic window caught the light at the end of the lane.
+- Noted in passing: the ferry landing leaned slightly under the bare branches.
+- Noted in passing: the lane mailbox leaned slightly under the bare branches.
+- Noted in passing: the harbor committee creaked in the wind while the rain held off.
+- Noted in passing: the boathouse door stood forgotten after the long weekend.
+- Noted in passing: the greenhouse frame needed attention at the end of the lane.
+- Noted in passing: the greenhouse frame gathered dust under the bare branches.
+- Noted in passing: the porch swing wanted paint during the quiet spell.
+- Noted in passing: the studio shelf caught the light beside the stacked crates.
+- Noted in passing: the attic window caught the light when the season turned.
+- Noted in passing: the orchard fence leaned slightly before the guests arrived.
+- Noted in passing: the greenhouse frame seemed crooked while the rain held off.
+- Noted in passing: the porch swing creaked in the wind before the guests arrived.
+- Noted in passing: the greenhouse frame caught the light when the season turned.
+- Noted in passing: the greenhouse frame seemed crooked at the end of the lane.
+- Noted in passing: the studio shelf showed its age while the rain held off.
+- Noted in passing: the orchard fence seemed crooked while the rain held off.
+- Noted in passing: the kiln shed seemed crooked before the guests arrived.
+- Noted in passing: the lane mailbox smelled of rain during the quiet spell.
+- Noted in passing: the library steps showed its age while the rain held off.
+- Noted in passing: the kiln shed smelled of rain beside the stacked crates.
+- Noted in passing: the garden gate creaked in the wind while the rain held off.
+- Noted in passing: the garden gate looked weathered beside the stacked crates.
+- Noted in passing: the library steps needed attention beside the stacked crates.
+- Noted in passing: the cellar stairs wanted paint under the bare branches.
+- Noted in passing: the orchard fence waited quietly beside the stacked crates.
+- Noted in passing: the orchard fence leaned slightly after the long weekend.
+- Noted in passing: the library steps gathered dust beside the stacked crates.
+- Noted in passing: the lane mailbox waited quietly near the old well.
+- Noted in passing: the boathouse door leaned slightly during the quiet spell.
+- Noted in passing: the morning market leaned slightly at the end of the lane.
+- Noted in passing: the workshop bench stood forgotten past the hedgerow.
+- Noted in passing: the morning market leaned slightly past the hedgerow.
+- Noted in passing: the orchard fence stood forgotten while the rain held off.
+- Noted in passing: the library steps showed its age under the bare branches.
+- Noted in passing: the boathouse door showed its age under the bare branches.
+- Noted in passing: the lane mailbox leaned slightly at the end of the lane.
+- Noted in passing: the library steps waited quietly before the guests arrived.
+- Noted in passing: the workshop bench gathered dust while the rain held off.
+- Noted in passing: the morning market creaked in the wind beside the stacked crates.
+- Noted in passing: the studio shelf leaned slightly at the end of the lane.
+- Noted in passing: the studio shelf caught the light after the long weekend.
+- Noted in passing: the boathouse door caught the light during the quiet spell.
+- Noted in passing: the porch swing waited quietly at the end of the lane.
+- Noted in passing: the lane mailbox needed attention when the season turned.
+- Noted in passing: the lane mailbox waited quietly before the guests arrived.
+- Noted in passing: the kiln shed smelled of rain past the hedgerow.
+- Noted in passing: the cellar stairs creaked in the wind when the season turned.
+- Noted in passing: the porch swing caught the light at the end of the lane.
+- Noted in passing: the library steps caught the light when the season turned.
+- Noted in passing: the orchard fence looked weathered during the quiet spell.
+- Noted in passing: the garden gate needed attention at the end of the lane.
+- Noted in passing: the studio shelf waited quietly near the old well.
+- Noted in passing: the attic window creaked in the wind beside the stacked crates.
+- Noted in passing: the orchard fence leaned slightly at the end of the lane.
+- Noted in passing: the ferry landing leaned slightly before the guests arrived.
+- Noted in passing: the orchard fence stood forgotten before the guests arrived.
+- Noted in passing: the kiln shed seemed crooked under the bare branches.
+- Noted in passing: the cellar stairs wanted paint at the end of the lane.
+- Noted in passing: the attic window leaned slightly when the season turned.
+- Noted in passing: the workshop bench wanted paint past the hedgerow.
+- Noted in passing: the harbor committee creaked in the wind when the season turned.
+- Noted in passing: the morning market needed attention near the old well.
+- Noted in passing: the porch swing gathered dust past the hedgerow.
+- Noted in passing: the kiln shed leaned slightly when the season turned.
+- Noted in passing: the garden gate needed attention while the rain held off.
+- Noted in passing: the studio shelf smelled of rain beside the stacked crates.
+- Noted in passing: the porch swing gathered dust near the old well.
+- Noted in passing: the studio shelf showed its age after the long weekend.
+- Noted in passing: the garden gate waited quietly after the long weekend.
+- Noted in passing: the garden gate caught the light past the hedgerow.
+- Noted in passing: the workshop bench needed attention before the guests arrived.
+- Noted in passing: the kiln shed wanted paint when the season turned.
+- Noted in passing: the ferry landing smelled of rain at the end of the lane.
+- Noted in passing: the kiln shed looked weathered past the hedgerow.
+- Noted in passing: the harbor committee looked weathered before the guests arrived.
+- Noted in passing: the boathouse door waited quietly after the long weekend.
+- Noted in passing: the studio shelf needed attention when the season turned.
+- Noted in passing: the cellar stairs seemed crooked when the season turned.
+- Noted in passing: the garden gate smelled of rain beside the stacked crates.
+- Noted in passing: the garden gate smelled of rain near the old well.
+- Noted in passing: the harbor committee needed attention at the end of the lane.
+- Noted in passing: the ferry landing stood forgotten under the bare branches.
+- Noted in passing: the orchard fence stood forgotten when the season turned.
+- Noted in passing: the greenhouse frame needed attention under the bare branches.
+- Noted in passing: the harbor committee showed its age after the long weekend.
+- Noted in passing: the ferry landing leaned slightly past the hedgerow.
+- Noted in passing: the workshop bench caught the light during the quiet spell.
+- Noted in passing: the library steps gathered dust after the long weekend.
+- Noted in passing: the studio shelf wanted paint before the guests arrived.
+- Noted in passing: the garden gate looked weathered past the hedgerow.
+- Noted in passing: the morning market showed its age beside the stacked crates.
+- Noted in passing: the lane mailbox needed attention beside the stacked crates.
+- Noted in passing: the morning market caught the light during the quiet spell.
+- Noted in passing: the ferry landing gathered dust while the rain held off.
+- Noted in passing: the morning market showed its age while the rain held off.
+- Noted in passing: the attic window smelled of rain at the end of the lane.
+- Noted in passing: the lane mailbox gathered dust near the old well.
+- Noted in passing: the library steps stood forgotten at the end of the lane.
+- Noted in passing: the library steps wanted paint beside the stacked crates.
+- Noted in passing: the orchard fence seemed crooked beside the stacked crates.
+- Noted in passing: the porch swing wanted paint after the long weekend.
+- Noted in passing: the studio shelf gathered dust near the old well.
+- Noted in passing: the orchard fence gathered dust before the guests arrived.
+- Noted in passing: the library steps waited quietly near the old well.
+- Noted in passing: the greenhouse frame showed its age after the long weekend.
+- Noted in passing: the kiln shed gathered dust beside the stacked crates.
+- Noted in passing: the ferry landing creaked in the wind before the guests arrived.
+- Noted in passing: the morning market wanted paint under the bare branches.
+- Noted in passing: the attic window showed its age before the guests arrived.
+- Noted in passing: the ferry landing caught the light before the guests arrived.
+- Noted in passing: the boathouse door leaned slightly after the long weekend.
+- Noted in passing: the harbor committee stood forgotten after the long weekend.
+- Noted in passing: the studio shelf gathered dust past the hedgerow.
+- Noted in passing: the workshop bench caught the light past the hedgerow.
+
+## Pointers (kept at the bottom, under everything else)
+- Work and clients: topics/work.md
+- Home and studio: topics/home.md
+- The boat Kestrel: topics/boat.md
+- Live status: NOW.md
+- People: people/sam-whitaker.md, people/priya-nair.md

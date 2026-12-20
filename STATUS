@@ -1,0 +1,21 @@
+v1.4.0-beta.2, IN REMEDIATION. Not a proven release. Reference proof streak at cut: 1 of 7 days (2026-12-19).
+
+v1.4.0 is not tagged, and is not called a remediation product, until the reference live tree completes its full 7-day proof streak under the shipped tooling. Until then its status is "in remediation".
+
+What this beta is: a closed beta for named testers, handed out as a tarball with its sha256. It is not tagged and is not on the repository. Its build id is in BUILD.
+
+What is not yet shown, as of the cut (2026-12-20):
+- The 7-day proof streak on the reference live tree: 1 of 7, as reported for the proof day of 2026-12-19, the first day all five legs passed since the last restart (that day's PLATFORM RENDER verdict listed the rendered lines, as it always does, and gated nothing). No later proof report was read for this cut.
+- That streak runs under the tooling installed on the reference tree, not under this beta. Installing beta.2 there starts the streak again at 0, because only days under the shipped tooling count toward the 7-day proof.
+- That the four symptoms (contradiction, invented figure, forgotten ruling, stale answer) clear on memory folders other than the synthetic samples in samples/remediation. The samples are the only evidence so far.
+- Whether the memory platform on your own setup runs jobs that drop stamps (11-PLATFORM-JOBS-AND-STAMPS.md says how to tell).
+- A streak completed under the system clock, a real scheduler running the daily job, and Windows: none has been run. Proof days have been run under the fixture clock only.
+- A hand run of `anchor_proof.py day` under the daily job's name and the system clock cannot be told from the scheduler's run, so it files a proof day. Let only the scheduler run it.
+- The update check against the real repository: graded with a stand-in git only.
+- The first-hour walkthrough as a new user meets it: not checked by anyone yet.
+- A memory line whose source cannot be told reads `ambiguous` only once the stamp guard is set up (Stage 0 of 12-REMEDIATION.md); without the guard the track files it as `unstamped`. Graded PARTIAL in increment 7.
+- Filing a failure report as a GitHub issue needs issues turned on for the repository. A read of the repository's public settings on 2026-12-20 said they are on; this build did not repeat it. If they are off, incidents stay in your local queue and are counted on the incidents: line.
+- Rendered files (new in beta.2): the render config is your declaration of which files the platform builds. Nothing here proves the platform writes them. The Stage 4 and Stage 5 set-aside rule has been drilled on a synthetic platform-shaped folder only, not on a real one.
+- The beta.2 changes to the provenance, status file, one-home, startup and guard checks have been drilled on synthetic data only. On a real folder they can report findings beta.1 did not (a date after today, SUPERSEDED in passing, items written with * or a number, keys that differ only in case, a rewrite with a new word).
+
+If a check fails for you, write the incident first, before you retry anything (09-FAILURE-LOG.md).

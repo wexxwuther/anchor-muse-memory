@@ -31,6 +31,6 @@ A rebuild is not ready because it reads well. Run the checks, test the drills, a
 - Stamp check: every document carries a version and a status.
 - Scrub check: no private name, address, claim value, local path, or ID-shaped token remains.
 
-Run the scrub check on an exported copy of the tree, not on a working checkout. The scrub does not read old commits or commit author names; review those by hand before a public push, because history ships with the repository.
+The scrub check skips any folder named `.git`, so a working checkout and an exported copy of the same tree scrub the same. That also means it does not read old commits or commit author names; review those by hand before a public push, because history ships with the repository.
 
 If a check fails, the release stops. Fix the tree, not the check, and rerun all checks on the fixed tree.

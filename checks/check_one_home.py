@@ -9,7 +9,8 @@ Two failure shapes:
      leave a short pointer everywhere else.
   2. FACT CONFLICT: facts written in the keyed form fact:<key>=<value>.
      The same key with two different values is a CONTRADICTION. The same key
-     with the same value in two places is a DUPLICATE. A line with the word
+     with the same value in two places is a DUPLICATE. Keys are compared
+     without regard to case: fact:Repo.Issues and fact:repo.issues are one key. A line with the word
      SUPERSEDED on it is a tombstone and is skipped, so the old value can
      stay on record as replaced. A tombstone covers only its own line.
 
@@ -25,7 +26,9 @@ from pathlib import Path
 FACT_RX = re.compile(r"\bfact:([A-Za-z0-9_.-]+)=(\S+)")
 LIMITS = ("LIMITATIONS: compares exact lines and keyed fact:<key>=<value> "
           "entries only; two rules that say the same thing in different "
-          "words, or a contradiction written in prose, pass unseen.")
+          "words, or a contradiction written in prose, pass unseen. A value is "
+          "read up to the first space. A key whose every value is a tombstone "
+          "passes: that is a retired fact.")
 
 
 def fail_to_run(msg):
@@ -87,14 +90,15 @@ def main():
                     seen_lines[n] = where
             for m in FACT_RX.finditer(line):
                 key, val = m.group(1), m.group(2).rstrip(".,;")
-                if key in facts:
-                    pw, pv = facts[key]
+                k = key.lower()
+                if k in facts:
+                    pw, pv = facts[k]
                     if pv != val:
                         fails.append(f"CONTRADICTION fact:{key} is {pv} at {pw} but {val} at {where}")
                     else:
                         fails.append(f"DUPLICATE fact:{key} stored at {pw} and again at {where}")
                 else:
-                    facts[key] = (where, val)
+                    facts[k] = (where, val)
     print(f"files read: {len(files)}; rule lines compared: {len(seen_lines)}; keyed facts: {len(facts)}")
     for x in fails:
         print(f"  FAIL {x}")
